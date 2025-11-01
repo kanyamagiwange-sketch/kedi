@@ -108,10 +108,63 @@ const initDatabase = () => {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       user_id INTEGER,
       admin_id INTEGER,
+      subject TEXT,
       message TEXT,
-      is_from_admin BOOLEAN DEFAULT 0,
+      is_read BOOLEAN DEFAULT 0,
+      type TEXT DEFAULT 'notification',
+      activity_type TEXT,
+      activity_id INTEGER,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY (user_id) REFERENCES users (id)
+    )`,
+    `CREATE TABLE IF NOT EXISTS groups (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      group_name TEXT NOT NULL UNIQUE,
+      group_code TEXT UNIQUE,
+      leader_name TEXT NOT NULL,
+      leader_phone TEXT UNIQUE NOT NULL,
+      province TEXT,
+      district TEXT,
+      sector TEXT,
+      number_of_members INTEGER DEFAULT 0,
+      password TEXT NOT NULL,
+      balance REAL DEFAULT 0,
+      status TEXT DEFAULT 'pending',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )`,
+    `CREATE TABLE IF NOT EXISTS group_members (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      group_id INTEGER,
+      user_id INTEGER,
+      joined_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (group_id) REFERENCES groups (id) ON DELETE CASCADE,
+      FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE,
+      UNIQUE(group_id, user_id)
+    )`,
+    `CREATE TABLE IF NOT EXISTS market_products (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      seller_id INTEGER,
+      name TEXT NOT NULL,
+      description TEXT,
+      price REAL NOT NULL,
+      category TEXT,
+      image_url TEXT,
+      status TEXT DEFAULT 'pending',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (seller_id) REFERENCES users (id)
+    )`,
+    `CREATE TABLE IF NOT EXISTS market_orders (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      buyer_id INTEGER,
+      seller_id INTEGER,
+      product_id INTEGER,
+      amount REAL NOT NULL,
+      commission REAL NOT NULL,
+      status TEXT DEFAULT 'completed',
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (buyer_id) REFERENCES users (id),
+      FOREIGN KEY (seller_id) REFERENCES users (id),
+      FOREIGN KEY (product_id) REFERENCES market_products (id)
     )`
   ];
 

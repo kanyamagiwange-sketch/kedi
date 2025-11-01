@@ -125,6 +125,7 @@ const KediUserDashboard = () => {
     { id: 'withdraw', label: 'Withdraw Funds', icon: FaMoneyBillWave },
     { id: 'history', label: 'Transaction History', icon: FaHistory },
     { id: 'bonus', label: 'Referral Bonus', icon: FaGift },
+    { id: 'groups', label: 'Groups', icon: FaUser, action: () => navigate('/groups') },
     { id: 'inbox', label: 'Inbox', icon: FaUser },
     { id: 'support', label: 'Support', icon: FaLeaf },
     { id: 'settings', label: 'Settings', icon: FaCog }
@@ -218,6 +219,13 @@ const KediUserDashboard = () => {
   };
 
   const showSection = (section) => {
+    // Check if section has an action (like navigation)
+    const navItem = navigationItems.find(item => item.id === section);
+    if (navItem && navItem.action) {
+      navItem.action();
+      return;
+    }
+
     setCurrentSection(section);
     if (window.innerWidth <= 768) {
       setSidebarOpen(false);
@@ -1645,6 +1653,52 @@ const KediUserDashboard = () => {
                   </div>
                 </div>
               )}
+            </div>
+          </div>
+        )}
+
+        {/* Groups Section */}
+        {currentSection === 'groups' && (
+          <div>
+            <div className="dashboard-card">
+              <div className="flex justify-between items-center mb-6">
+                <h3>Groups / Cooperatives</h3>
+                <button
+                  onClick={() => navigate('/groups')}
+                  className="action-button"
+                >
+                  View All Groups
+                </button>
+              </div>
+              <p className="text-gray-600 mb-4">
+                Join or create cooperative groups to collaborate with other members and access group benefits.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                  <h4 className="font-semibold text-blue-800 mb-2">👥 Join a Group</h4>
+                  <p className="text-blue-700 text-sm mb-3">
+                    Browse and join existing cooperative groups in your area.
+                  </p>
+                  <button
+                    onClick={() => navigate('/groups')}
+                    className="action-button"
+                  >
+                    Browse Groups
+                  </button>
+                </div>
+                <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                  <h4 className="font-semibold text-green-800 mb-2">🏗️ Create New Group</h4>
+                  <p className="text-green-700 text-sm mb-3">
+                    Start your own cooperative group and invite members.
+                  </p>
+                  <button
+                    onClick={() => navigate('/groups/create')}
+                    className="action-button"
+                  >
+                    Create Group
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}

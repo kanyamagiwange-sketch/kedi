@@ -11,7 +11,7 @@ body, html {
 
 /* Navbar */
 .navbar {
-  background-color: #2e8b57;
+  background-color: #0b6fbf;
   padding: 15px 40px;
   display: flex;
   justify-content: space-between;
@@ -63,7 +63,7 @@ body, html {
   top: 100%;
   left: 0;
   right: 0;
-  background-color: #2e8b57;
+  background-color: #0a5fb0;
   padding: 20px 0;
   border-top: 2px solid rgba(255,255,255,0.3);
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
@@ -98,7 +98,7 @@ body, html {
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: linear-gradient(135deg, #2e8b57, #256f45);
+  background: linear-gradient(135deg, #0b6fbf, #0652ad);
   color: white;
   padding: 40px 20px;
   position: relative;
@@ -186,12 +186,12 @@ body, html {
 
 .btn-primary {
   background-color: white;
-  color: #2e8b57;
+  color: #0b6fbf;
   border: 3px solid white;
 }
 
 .btn-primary:hover {
-  background-color: #2e8b57;
+  background-color: #0b6fbf;
   color: white;
   transform: translateY(-3px);
   box-shadow: 0 8px 16px rgba(0,0,0,0.4);
@@ -205,7 +205,7 @@ body, html {
 
 .btn-outline:hover {
   background-color: white;
-  color: #2e8b57;
+  color: #0b6fbf;
   transform: translateY(-3px);
   box-shadow: 0 8px 16px rgba(0,0,0,0.4);
 }
@@ -385,7 +385,7 @@ body, html {
 .content-section h2 {
   text-align: center;
   font-size: 2.5rem;
-  color: #2e8b57;
+  color: #0b6fbf;
   margin-bottom: 50px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -393,12 +393,206 @@ body, html {
 
 /* Footer */
 .footer {
-  background-color: #2e8b57;
+  background-color: #083f8a;
   color: white;
   padding: 60px 30px;
   text-align: center;
   width: 100%;
 }
+
+/* ======================
+   Header improvements
+   ====================== */
+.navbar {
+  background: linear-gradient(90deg, #0b6fbf 0%, #0a5fb0 50%, #084f98 100%);
+  padding: 14px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  backdrop-filter: saturate(120%) blur(4px);
+}
+
+.navbar a {
+  color: rgba(255,255,255,0.95);
+  text-shadow: 0 1px 0 rgba(0,0,0,0.12);
+}
+
+.navbar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar .brand .logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: linear-gradient(135deg,#ffffff 0%, rgba(255,255,255,0.85) 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b6fbf;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+.navbar a.nav-cta {
+  background: rgba(255,255,255,0.12);
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.navbar a.nav-cta:hover {
+  background: rgba(255,255,255,0.22);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* subtle nav link hover underline */
+.navbar a:hover { text-decoration: none; }
+.navbar a::after {
+  content: '';
+  display: block;
+  height: 2px;
+  width: 0;
+  background: rgba(255,255,255,0.85);
+  transition: width 0.25s ease;
+}
+.navbar a:hover::after { width: 36%; }
+
+/* ======================
+   Hero visual upgrades
+   ====================== */
+.hero {
+  background: linear-gradient(135deg, rgba(11,111,191,0.95) 0%, rgba(6,82,173,0.98) 40%, rgba(6,70,150,0.98) 100%), url('/uploads/1756994307932-KEDI%20Money%20Network%20Logo%20(3).png');
+  background-size: cover;
+  background-position: center right;
+  color: #fff;
+  padding: 56px 20px 80px;
+}
+
+.hero .accent-band {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg,#6ec0ff 0%, #0b6fbf 40%, #084f98 100%);
+  opacity: 0.95;
+  z-index: 3;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  letter-spacing: -0.5px;
+}
+
+.hero p {
+  font-size: clamp(1rem, 1.6vw, 1.6rem);
+  color: rgba(255,255,255,0.95);
+}
+
+.hero .btn-primary {
+  background: linear-gradient(90deg,#ffffff 0%, #f4f8ff 100%);
+  color: #0b6fbf;
+  border: none;
+  box-shadow: 0 10px 30px rgba(11,111,191,0.18);
+}
+
+.hero .btn-outline {
+  border: 2px solid rgba(255,255,255,0.22);
+  background: transparent;
+  color: rgba(255,255,255,0.95);
+}
+
+.hero .btn-primary:hover { transform: translateY(-4px); }
+.hero .btn-outline:hover { background: rgba(255,255,255,0.06); transform: translateY(-4px); }
+
+/* subtle card under hero for features */
+.hero-features {
+  display: flex;
+  gap: 18px;
+  margin-top: 36px;
+  z-index: 4;
+  position: relative;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hero-features .feature {
+  background: rgba(255,255,255,0.06);
+  padding: 16px 22px;
+  border-radius: 12px;
+  min-width: 220px;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* ======================
+   Footer with quick links & contact
+   ====================== */
+.footer {
+  background: linear-gradient(180deg, #083f8a 0%, #062f67 100%);
+  color: rgba(255,255,255,0.95);
+  padding: 60px 24px;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.footer .brand-brief {
+  text-align: left;
+}
+
+.footer .quick-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer .quick-links li {
+  margin-bottom: 10px;
+}
+
+.footer .quick-links a {
+  color: rgba(255,255,255,0.92);
+  text-decoration: none;
+}
+
+.footer .quick-links a:hover { text-decoration: underline; }
+
+.footer .contact {
+  text-align: left;
+}
+
+.footer .contact p {
+  margin: 6px 0;
+  color: rgba(255,255,255,0.9);
+}
+
+.footer-bottom {
+  margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 18px;
+  text-align: center;
+  color: rgba(255,255,255,0.82);
+}
+
+/* Responsive footer */
+@media (max-width: 768px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 18px; }
+  .hero-features { flex-direction: column; gap: 12px; }
+  .navbar { padding: 12px 18px; }
+}
+
+/* small polish */
+.btn { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.hero .btn { border-radius: 12px; }
+
+/* End homepage design improvements */
 
 .footer h3 {
   font-size: 1.8rem;
@@ -431,3 +625,191 @@ body, html {
   text-decoration: underline;
   transform: scale(1.05);
 }
+
+/* ==========================
+   Homepage: Responsive
+   Consolidated Overrides
+   ========================== */
+
+:root {
+  --navbar-height: 64px;
+  --content-gutter: 24px;
+  --hero-min-height-desktop: 100vh;
+}
+
+/* Ensure navbar height is used for hero spacing */
+.navbar {
+  height: var(--navbar-height);
+  padding-left: var(--content-gutter);
+  padding-right: var(--content-gutter);
+}
+
+.hero {
+  min-height: var(--hero-min-height-desktop);
+  padding-top: calc(var(--navbar-height) + 32px);
+  padding-bottom: 40px;
+  box-sizing: border-box;
+}
+
+/* Mobile menu overlay for accessibility */
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: var(--navbar-height) 0 0 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.mobile-overlay.active {
+  display: block;
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Tidy up hero content for medium screens */
+@media (max-width: 1024px) {
+  :root { --content-gutter: 20px; }
+  .hero { padding-top: calc(var(--navbar-height) + 28px); }
+  .hero h1 { font-size: 3rem; }
+  .hero p { font-size: 1.4rem; max-width: 680px; }
+  .hero img { width: 200px; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  :root { --navbar-height: 56px; --content-gutter: 16px; }
+
+  .navbar {
+    padding-left: var(--content-gutter);
+    padding-right: var(--content-gutter);
+    height: var(--navbar-height);
+  }
+
+  /* Hide desktop nav links (second child) on mobile to avoid duplication with mobile menu */
+  .navbar > div:nth-child(2) {
+    display: none;
+  }
+
+  /* show mobile toggle */
+  .menu-toggle { display: block; }
+
+  /* mobile menu overlay & menu behavior */
+  .mobile-menu {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    max-height: calc(100vh - var(--navbar-height));
+    overflow-y: auto;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 220ms ease, opacity 220ms ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    padding: 18px 0;
+  }
+
+  .mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .hero {
+    padding-top: calc(var(--navbar-height) + 20px);
+    padding-left: var(--content-gutter);
+    padding-right: var(--content-gutter);
+  }
+
+  .hero h1 { font-size: 2.4rem; }
+  .hero p { font-size: 1.15rem; }
+
+  .hero .buttons { flex-direction: column; gap: 18px; }
+  .hero .btn { width: 100%; max-width: 420px; }
+
+  .mobile-overlay { display: block; }
+}
+
+/* Improve image responsiveness and hero layout */
+.hero img { max-width: 100%; height: auto; display: block; }
+.hero { background-attachment: scroll; }
+
+/* Make footer grid fluid */
+.footer-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* Ensure CTA buttons wrap nicely on small screens */
+.hero .buttons { gap: 16px; }
+
+/* Menu toggle container and label */
+.menu-toggle-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.menu-label {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+  text-transform: lowercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Ensure the navbar menu-toggle is visible and accessible */
+.menu-toggle {
+  background: #22c55e !important;
+  border: 2px solid #16a34a !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 1.2rem !important;
+  font-weight: bold !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.menu-toggle:hover {
+  background: #16a34a !important;
+  border-color: #15803d !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3) !important;
+}
+
+/* Larger screens: make hero features a 3-column layout */
+@media (min-width: 992px) {
+  .hero-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .hero-features .feature { min-width: 0; }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  :root { --content-gutter: 12px; --navbar-height: 56px; }
+  .navbar { padding-left: var(--content-gutter); padding-right: var(--content-gutter); }
+  .hero { padding-top: calc(var(--navbar-height) + 14px); }
+  .hero h1 { font-size: 2.1rem; }
+  .hero p { font-size: 1rem; }
+  .hero img { width: 130px; }
+  .hero .btn { padding: 12px 20px; font-size: 1rem; }
+}
+
+/* Large screens tweaks */
+@media (min-width: 1440px) {
+  :root { --content-gutter: 36px; }
+  .hero h1 { font-size: 4rem; }
+  .hero p { font-size: 2rem; }
+  .hero img { width: 260px; }
+}
+
+/* Accessibility: focus states for nav/menu */
+.menu-toggle:focus, .mobile-menu a:focus, .navbar a:focus {
+  outline: 3px solid rgba(255,255,255,0.18);
+  outline-offset: 2px;
+}
+
+/* End homepage overrides */

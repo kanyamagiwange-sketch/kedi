@@ -29,13 +29,13 @@ body {
   left: 0;
   width: 280px;
   height: 100vh;
-  background: linear-gradient(180deg, #2e8b57 0%, #256f45 100%);
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-600) 100%);
   color: white;
   padding: 30px 25px;
   box-sizing: border-box;
   overflow-y: auto;
   z-index: 100;
-  box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+  box-shadow: 4px 0 20px rgba(2,6,23,0.12);
   border-right: 1px solid rgba(255,255,255,0.1);
 }
 
@@ -169,7 +169,7 @@ body {
 }
 
 .dashboard-card h3 {
-  color: #2e8b57;
+  color: var(--primary);
   margin-top: 0;
   font-size: 1.6rem;
   font-weight: 700;
@@ -186,7 +186,7 @@ body {
   display: block;
   margin-bottom: 8px;
   font-weight: 600;
-  color: #2e8b57;
+  color: var(--primary);
   font-size: 1.1rem;
   letter-spacing: 0.3px;
 }
@@ -208,8 +208,8 @@ body {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #2e8b57;
-  box-shadow: 0 0 8px rgba(46, 139, 87, 0.3);
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(11,111,191,0.12);
   background-color: white;
   transform: translateY(-1px);
 }
@@ -218,7 +218,8 @@ body {
 button,
 .action-button,
 .danger {
-  background-color: #2e8b57;
+  /* Use central theme primary color */
+  background-color: var(--primary);
   color: white;
   border: none;
   padding: 14px 28px;
@@ -235,7 +236,8 @@ button,
 
 button:hover,
 .action-button:hover {
-  background-color: #256f45;
+  /* Slightly darken the primary color for hover using color-mix */
+  background-color: color-mix(in srgb, var(--primary) 90%, black 10%);
   transform: translateY(-2px);
   box-shadow: 0 6px 12px rgba(46, 139, 87, 0.4);
 }
@@ -284,7 +286,7 @@ button:hover,
 }
 
 .data-table th {
-  background: linear-gradient(135deg, #2e8b57, #256f45);
+  background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 90%, black 10%));
   color: white;
   font-weight: 700;
   font-size: 1.1rem;

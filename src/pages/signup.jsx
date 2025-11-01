@@ -79,7 +79,7 @@ export default function Signup() {
                     placeholder="First Name"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
                 <div className="form-group">
@@ -89,7 +89,7 @@ export default function Signup() {
                     placeholder="Last Name"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function Signup() {
                     placeholder="Phone Number (10 digits)"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
                 <div className="form-group">
@@ -113,7 +113,7 @@ export default function Signup() {
                     placeholder="Email"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
               </div>
@@ -127,7 +127,7 @@ export default function Signup() {
                     placeholder="Province"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
                 <div className="form-group">
@@ -137,7 +137,7 @@ export default function Signup() {
                     placeholder="District"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
               </div>
@@ -150,7 +150,7 @@ export default function Signup() {
                     placeholder="Sector"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
                 <div className="form-group">
@@ -160,7 +160,7 @@ export default function Signup() {
                     placeholder="Cell"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
               </div>
@@ -172,7 +172,7 @@ export default function Signup() {
                   placeholder="Village"
                   onChange={handleChange}
                   required
-                  className="form-input"
+                  className="form-input text-base sm:text-sm"
                 />
               </div>
 
@@ -184,7 +184,7 @@ export default function Signup() {
                   placeholder="Username"
                   onChange={handleChange}
                   required
-                  className="form-input"
+                  className="form-input text-base sm:text-sm"
                 />
               </div>
 
@@ -198,7 +198,7 @@ export default function Signup() {
                       placeholder="Password"
                       onChange={handleChange}
                       required
-                      className="form-input pr-12"
+                      className="form-input pr-12 text-base sm:text-sm"
                     />
                     <button
                       type="button"
@@ -211,14 +211,16 @@ export default function Signup() {
                 </div>
                 <div className="form-group">
                   <label className="form-label">Confirm Password</label>
-                  <input
-                    type="password"
-                    name="confirmPassword"
-                    placeholder="Confirm Password"
-                    onChange={handleChange}
-                    required
-                    className="form-input"
-                  />
+                  <div className="relative">
+                    <input
+                      type="password"
+                      name="confirmPassword"
+                      placeholder="Confirm Password"
+                      onChange={handleChange}
+                      required
+                      className="form-input text-base sm:text-sm"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -230,7 +232,7 @@ export default function Signup() {
                     name="referralId"
                     placeholder="Referral ID number"
                     onChange={handleChange}
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
                 <div className="form-group">
@@ -240,7 +242,7 @@ export default function Signup() {
                     placeholder="ID/Passport Number"
                     onChange={handleChange}
                     required
-                    className="form-input"
+                    className="form-input text-base sm:text-sm"
                   />
                 </div>
               </div>

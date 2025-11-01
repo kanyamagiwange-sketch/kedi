@@ -27,18 +27,25 @@ export default function Login() {
     }
 
     try {
-      const res = await login({ phone, password }); // Use the API module function
+      // Try admin login first
+      const res = await adminLogin({ phone, password });
       localStorage.setItem('token', res.data.token);
-      localStorage.setItem('role', res.data.role);
+      localStorage.setItem('role', 'admin');
 
-      // Redirect to enhanced dashboards with database calculations
-      if (res.data.role === 'admin') {
-        navigate('/kedi-admin-dashboard'); // Enhanced admin dashboard with revenue analytics
-      } else {
-        navigate('/kedi-user-dashboard'); // Enhanced user dashboard with real-time calculations
+      // Redirect to admin dashboard
+      navigate('/kedi-admin-dashboard');
+    } catch (adminErr) {
+      try {
+        // If admin login fails, try regular user login
+        const res = await login({ phone, password });
+        localStorage.setItem('token', res.data.token);
+        localStorage.setItem('role', res.data.role);
+
+        // Redirect to user dashboard
+        navigate('/kedi-user-dashboard');
+      } catch (userErr) {
+        setError(userErr.response?.data?.message || 'Login failed');
       }
-    } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
     }
   };
 

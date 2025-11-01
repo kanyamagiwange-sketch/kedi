@@ -34,6 +34,10 @@ const userRoutes = require('./routes/users');
 const adminRoutes = require('./routes/admin');
 const newsRoutes = require('./routes/news');
 const transactionRoutes = require('./routes/transactions');
+const groupRoutes = require('./routes/groupRoutes');
+const groupsRoutes = require('./routes/groups');
+const marketRoutes = require('./routes/market');
+const verificationRoutes = require('./routes/verification');
 
 // Create tables
 const createTables = async () => {
@@ -183,6 +187,32 @@ const createTables = async () => {
       status VARCHAR(50) DEFAULT 'completed'
     )`);
 
+    // Groups table for cooperative management
+    await query(`
+      CREATE TABLE IF NOT EXISTS groups (
+      id SERIAL PRIMARY KEY,
+      group_name VARCHAR(100) NOT NULL,
+      description TEXT,
+      leader_id INTEGER REFERENCES users(id),
+      total_members INTEGER DEFAULT 0,
+      balance NUMERIC DEFAULT 0,
+      province VARCHAR(50),
+      district VARCHAR(50),
+      sector VARCHAR(50),
+      created_at TIMESTAMP DEFAULT NOW()
+    )`);
+
+    // Group members table
+    await query(`
+      CREATE TABLE IF NOT EXISTS group_members (
+      id SERIAL PRIMARY KEY,
+      group_id INTEGER REFERENCES groups(id) ON DELETE CASCADE,
+      user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+      role VARCHAR(50) DEFAULT 'member',
+      joined_at TIMESTAMP DEFAULT NOW(),
+      UNIQUE(group_id, user_id)
+    )`);
+
     console.log('Tables created or already exist.');
   } catch (err) {
     console.error('Error creating tables', err);
@@ -230,6 +260,10 @@ app.use('/api/user', userRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/api/transactions', transactionRoutes);
+app.use('/api/groups', groupRoutes);
+app.use('/api/groups', groupsRoutes);
+app.use('/api/market', marketRoutes);
+app.use('/api/verification', verificationRoutes);
 
 // All routes are now handled by modular route files above
 

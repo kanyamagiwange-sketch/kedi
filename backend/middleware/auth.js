@@ -16,6 +16,22 @@ function authMiddleware(req, res, next) {
   });
 }
 
+// Group JWT Verification middleware
+function groupAuthMiddleware(req, res, next) {
+  const authHeader = req.headers['authorization'];
+  if (!authHeader) return res.status(401).json({ message: 'No token provided' });
+
+  const token = authHeader.split(' ')[1];
+  if (!token) return res.status(401).json({ message: 'No token provided' });
+
+  jwt.verify(token, SECRET_KEY, (err, decoded) => {
+    if (err) return res.status(401).json({ message: 'Invalid token' });
+    if (decoded.type !== 'group') return res.status(403).json({ message: 'Group access required' });
+    req.group = decoded;
+    next();
+  });
+}
+
 // Admin middleware
 function adminMiddleware(req, res, next) {
   authMiddleware(req, res, () => {
@@ -34,5 +50,6 @@ function generateToken(payload) {
 module.exports = {
   authMiddleware,
   adminMiddleware,
+  groupAuthMiddleware,
   generateToken
 };

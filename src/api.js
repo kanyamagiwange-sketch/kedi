@@ -84,6 +84,17 @@ export const getUserMessagesAdmin = (id) => api.get(`/api/admin/users/${id}/mess
 export const getAllMessagesAdmin = () => api.get('/api/admin/messages');
 export const markMessageAsReadAdmin = (id) => api.put(`/api/admin/messages/${id}/read`);
 
+// Marketplace APIs
+export const getMarketProducts = () => api.get('/api/market/products');
+export const getMarketProduct = (id) => api.get(`/api/market/product/${id}`);
+export const addMarketProduct = (formData) => api.post('/api/market/add', formData, {
+  headers: {
+    'Content-Type': 'multipart/form-data',
+  },
+});
+export const buyMarketProduct = (id) => api.post(`/api/market/buy/${id}`);
+export const getMyMarketProducts = () => api.get('/api/market/my-products');
+
 // Admin APIs
 export const getPendingUsers = () => api.get('/api/admin/pending-users');
 export const getPendingTransactions = () => api.get('/api/admin/pending-transactions');
@@ -97,6 +108,34 @@ export const approveUser = (id, approveData) => api.put(`/api/admin/users/${id}/
 export const approveTransaction = (id, approveData) => api.put(`/api/admin/transactions/${id}/approve`, { approve: approveData });
 export const getUserDetails = (id) => api.get(`/api/admin/users/${id}/details`);
 
+// Admin Marketplace APIs
+export const getAllMarketProducts = () => api.get('/api/market/admin/products');
+export const approveMarketProduct = (id) => api.patch(`/api/market/admin/approve/${id}`);
+export const rejectMarketProduct = (id) => api.patch(`/api/market/admin/reject/${id}`);
+export const getAllMarketOrders = () => api.get('/api/market/admin/orders');
+export const getMarketStats = () => api.get('/api/market/admin/stats');
+
 // Download APIs
 export const downloadUsersCSV = () => api.get('/api/admin/download/users', { responseType: 'blob' });
 export const downloadTransactionsCSV = () => api.get('/api/admin/download/transactions', { responseType: 'blob' });
+
+// Group APIs (Individual user groups)
+export const getGroups = () => api.get('/api/groups');
+export const createGroup = (groupData) => api.post('/api/groups', groupData);
+export const getGroupDetails = (id) => api.get(`/api/groups/${id}`);
+export const joinGroup = (id) => api.post(`/api/groups/${id}/join`);
+export const addGroupMember = (id, memberData) => api.post(`/api/groups/${id}/add-member`, memberData);
+export const removeGroupMember = (id, userId) => api.delete(`/api/groups/${id}/remove-member/${userId}`);
+
+// Cooperative Group APIs (separate from individual user groups)
+export const registerGroup = (groupData) => api.post('/api/groups/register', groupData);
+export const loginGroup = (credentials) => api.post('/api/groups/login', credentials);
+export const getGroupProfile = () => api.get('/api/groups/profile');
+export const getGroupMembers = (id) => api.get(`/api/groups/${id}/members`);
+export const addGroupMemberCoop = (id, memberData) => api.post(`/api/groups/${id}/add-member`, memberData);
+export const removeGroupMemberCoop = (id, userId) => api.delete(`/api/groups/${id}/remove-member/${userId}`);
+
+// Admin Group APIs
+export const getAllGroupsAdmin = () => api.get('/api/groups/admin/groups');
+export const approveGroup = (id) => api.patch(`/api/groups/admin/groups/${id}/approve`);
+export const deactivateGroup = (id) => api.patch(`/api/groups/admin/groups/${id}/deactivate`);

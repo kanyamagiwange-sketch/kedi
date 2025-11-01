@@ -225,6 +225,12 @@ body.dark .sidebar-nav-link {
   text-align: center;
 }
 
+/* User sidebar footer - closer to bottom */
+.user-sidebar .sidebar-footer {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  margin-top: auto;
+}
+
 /* ===== SIDEBAR COLLAPSE ===== */
 .admin-sidebar.collapsed, .user-sidebar.collapsed {
   width: 80px;
@@ -3611,4 +3617,232 @@ body.dark .tooltip-premium::before {
     display: none;
   }
 }
+
+/* ==========================
+   Consolidated Responsive
+   Overrides & Variables
+   ========================== */
+
+:root {
+  /* central layout variables - can be adjusted per breakpoint */
+  --sidebar-width: 280px;
+  --sidebar-collapsed-width: 80px;
+  --rightbar-width: 320px;
+  --rightbar-collapsed-width: 60px;
+  --navbar-height: 64px;
+  --content-gutter: 24px;
+}
+
+/* Use the variables to keep layout consistent */
+.admin-dashboard-layout,
+.user-dashboard-layout,
+.dashboard-main,
+.dashboard-main-content,
+.main-content {
+  transition: var(--transition);
+}
+
+.admin-dashboard-layout,
+.user-dashboard-layout {
+  margin-left: var(--sidebar-width);
+  margin-top: var(--navbar-height);
+  padding-left: var(--content-gutter);
+  padding-right: var(--content-gutter);
+}
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  margin-right: var(--rightbar-width);
+  margin-top: var(--navbar-height);
+  padding: calc(var(--content-gutter) / 1.5);
+}
+
+.dashboard-main {
+  margin-left: var(--sidebar-width);
+  margin-right: var(--rightbar-width);
+  margin-top: var(--navbar-height);
+}
+
+.navbar {
+  height: var(--navbar-height);
+  top: 0;
+  left: var(--sidebar-width);
+}
+
+/* Sidebar collapsed state uses the collapsed variable */
+.sidebar.collapsed,
+.admin-sidebar.collapsed,
+.user-sidebar.collapsed {
+  width: var(--sidebar-collapsed-width) !important;
+}
+
+.main-content.sidebar-collapsed,
+.admin-dashboard-layout.sidebar-collapsed,
+.dashboard-main.sidebar-collapsed {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.main-content.notifications-collapsed,
+.dashboard-main.notifications-collapsed {
+  margin-right: var(--rightbar-collapsed-width);
+}
+
+/* Comfortable touch targets & card sizing */
+.dashboard-card, .card {
+  padding: 1.25rem;
+}
+
+.dashboard-grid {
+  gap: 1.25rem;
+}
+
+/* Tablet adjustments (small laptops / tablets) */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+    --rightbar-width: 280px;
+    --navbar-height: 64px;
+    --content-gutter: 20px;
+  }
+
+  .navbar {
+    left: var(--sidebar-width);
+  }
+
+  .admin-dashboard-layout,
+  .user-dashboard-layout,
+  .main-content,
+  .dashboard-main {
+    margin-left: var(--sidebar-width);
+    margin-right: var(--rightbar-width);
+    padding-left: calc(var(--content-gutter) / 1.2);
+    padding-right: calc(var(--content-gutter) / 1.2);
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .sidebar-nav-link {
+    padding: 0.6rem 0.9rem;
+  }
+}
+
+/* Mobile-first adjustments */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0px; /* mobile hides sidebar by default */
+    --rightbar-width: 0px; /* hide notifications on mobile by default */
+    --navbar-height: 56px;
+    --content-gutter: 16px;
+  }
+
+  /* Navbar spans full width on mobile */
+  .navbar {
+    left: 0 !important;
+    right: 0 !important;
+    height: var(--navbar-height);
+    padding: 0 var(--content-gutter);
+  }
+
+  /* Main content becomes full-width */
+  .admin-dashboard-layout,
+  .user-dashboard-layout,
+  .main-content,
+  .dashboard-main {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: var(--navbar-height);
+    padding-left: var(--content-gutter);
+    padding-right: var(--content-gutter);
+  }
+
+  /* Sidebar behaviour - off-canvas overlay */
+  .sidebar,
+  .admin-sidebar,
+  .user-sidebar {
+    position: fixed !important;
+    top: var(--navbar-height);
+    left: 0;
+    width: 280px;
+    transform: translateX(-110%);
+    transition: transform 0.25s ease;
+    height: calc(100vh - var(--navbar-height));
+    z-index: 1100;
+  }
+
+  .sidebar.open,
+  .admin-sidebar.open,
+  .user-sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Right sidebar hidden to save space */
+  .right-sidebar {
+    display: none !important;
+  }
+
+  /* Mobile grid & cards */
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .dashboard-card, .card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Bigger touch targets for buttons */
+  .btn, .action-button {
+    padding: 0.9rem 1.2rem;
+    min-height: 48px;
+    font-size: 0.95rem;
+  }
+
+  .sidebar-toggle {
+    display: block !important;
+  }
+
+  .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: var(--navbar-height) 0 0 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1050;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .mobile-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+/* Extra small devices (phones) */
+@media (max-width: 480px) {
+  :root {
+    --navbar-height: 56px;
+    --content-gutter: 12px;
+  }
+
+  .navbar { padding: 0 var(--content-gutter); height: var(--navbar-height); }
+  .dashboard-grid { gap: 0.75rem; }
+  .dashboard-card, .card { padding: 0.85rem; }
+}
+
+/* Accessibility: ensure focus for interactive off-canvas elements */
+.sidebar.open :focus,
+.admin-sidebar.open :focus,
+.user-sidebar.open :focus {
+  outline: 2px solid rgba(0,178,111,0.15);
+}
+
+/* End consolidated responsive overrides */
 
